@@ -5,7 +5,7 @@
 /// # Arguments
 /// * `population` - Une référence à un vecteur de tuples contenant les individus (u64) et leur fitness (f32).
 /// * `survie` - La proportion d'individus survivants à sélectionner.
-pub fn selection_main(population:&[(u64,f32)],survie:f32)->Vec<u64>{
+pub fn selection_main(population:&[(u64,f64)],survie:f32)->Vec<u64>{
 
     if population.is_empty() {
         return Vec::new(); // Retourne un vecteur vide si la population est vide
@@ -21,7 +21,7 @@ pub fn selection_main(population:&[(u64,f32)],survie:f32)->Vec<u64>{
     // calcul du nombre d'individus à sélectionner en fonction de la probabilité donnée
     let mut nb_survivants= ((population.len() as f32 * survie).ceil()) as usize;
     if nb_survivants == 0 {nb_survivants=1;} //met qu moins 1 si nb_survivants=0
-
+// voir ce que l'on fait si on a 0, à mettre au point ensembel 
 
     // on trie les individus par fitness croissante pour sélectionner les meilleurs
     let mut sorted_population = population.to_vec();
@@ -43,7 +43,7 @@ pub fn selection_main(population:&[(u64,f32)],survie:f32)->Vec<u64>{
 /// Trie la population par fitness décroissante
 /// # Arguments
 /// * `population` - Une référence mutable à un vecteur de tuples contenant les individus (u64) et leur fitness (f32).
-fn selection_sort(population: &mut [(u64, f32)]) {
+fn selection_sort(population: &mut [(u64, f64)]) {
     let n = population.len();
     for i in 0..n {
     // on met le meilleur individu à la position i

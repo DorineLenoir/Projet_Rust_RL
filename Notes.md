@@ -131,3 +131,71 @@ Deux détails à noter :
 
 Le commentaire de main dit que l’environnement est réinitialisé, mais le programme ne appelle pas reset : les valeurs initiales sont déjà créées par CartPole::default().
 step reçoit aussi le générateur aléatoire, mais ne l’utilise pas. La graine 1 sert ici à choisir les actions ; la graine 0 utilisée dans CartPole::default() sert à produire l’état initial.
+
+
+
+Je vais vérifier la structure actuelle de `Notes.md` afin de proposer une insertion cohérente, sans modifier le fichier moi-même.
+
+"Read" failed
+Completed with input: {
+  "path": "/home/dorine/Documents/Projet_Rust_RL/Notes.md"
+}
+Tool execution failed: Path does not exist
+
+"Search" failed
+Tool execution failed: rg: /home/dorine/Documents/Projet%20Rust/Projet_Rust_RL: IO error for operation on /home/dorine/Documents/Projet%20Rust/Projet_Rust_RL: No such file or directory (os error 2)
+
+Find files matching `*`
+
+Read 
+Completed with input: {
+  "path": "/home/dorine/Documents/Projet Rust/Projet_Rust_RL/Notes.md"
+}
+
+
+## État actuel du décodeur et de l’interpréteur LGP
+
+La représentation des instructions est organisée dans `lgp/src/decod.rs` :
+
+- format : 10 bits par instruction ;
+- 2 bits pour le registre de destination ;
+- 2 bits pour l’opération ;
+- 3 bits pour la première source ;
+- 3 bits pour la seconde source ;
+- les valeurs 0 à 3 représentent les registres R0 à R3 ;
+- les valeurs 4 à 7 représentent les entrées I0 à I3 ;
+- les opérations disponibles sont ADD, SUB, MUL et DIV.
+
+Le décodeur extrait correctement les quatre champs du `u64` avec des décalages
+et des masques. C’est une bonne base, claire et facile à relier au format
+documenté.
+
+Le module `lgp/src/interpret.rs` sépare déjà :
+
+- la sélection du registre de destination ;
+- la sélection de l’opération ;
+- la reconnaissance des registres sources ;
+- la reconnaissance des entrées sources.
+
+Il reste toutefois une étape importante : rendre l’interpréteur réellement
+exécutable. À ce stade, `interpret_instruction` ne modifie aucun registre et ne
+renvoie aucun résultat. Les opérations ADD, SUB, MUL et DIV ne sont pas encore
+effectuées.
+
+Les prochaines modifications devront :
+
+- conserver quatre registres R0 à R3 ;
+- conserver quatre valeurs d’entrée I0 à I3 ;
+- lire les sources entre 0 et 3 comme des registres ;
+- lire les sources entre 4 et 7 comme des entrées ;
+- appliquer l’opération sur les deux sources ;
+- écrire le résultat dans le registre de destination ;
+- définir le comportement en cas de division par zéro ;
+- ajouter des tests unitaires pour le décodage et chaque opération ;
+- remplacer progressivement les branches inutiles ou les champs trop génériques
+  par des types explicites si cela rend le code plus sûr.
+
+Enfin, `lgp/src/main.rs` utilise encore des actions aléatoires et ne communique
+pas avec le décodeur ou l’interpréteur. L’intégration finale devra transmettre
+les quatre observations de CartPole aux entrées du programme LGP, exécuter les
+instructions, puis convertir le résultat en une action.

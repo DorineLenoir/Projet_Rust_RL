@@ -1,6 +1,6 @@
 pub mod decod;
 pub mod interpret;
-
+pub mod selection;
 const MAX_STEPS:usize=200; //nombre maximum de step par épisode
 const MASK_60_BITS: u64 = (1u64 << 60) - 1;
 
