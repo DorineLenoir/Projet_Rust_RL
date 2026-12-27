@@ -69,5 +69,4 @@ mod tests {
         let mutated = mutate_trame(trame, prob_flip, &mut rng);
         assert_eq!(mutated >> 60, 0xF); // Vérifie que les bits 60..63 sont inchangés
     }
-
 }

@@ -3,9 +3,9 @@
 /// Sélectionne les individus de la population en fonction de leur fitness.
 ///
 /// # Arguments
-/// * `population` - Une référence à un vecteur de tuples contenant les individus (u64) et leur fitness (f32).
+/// * `population` - Une référence à un vecteur de tuples contenant les individus (u64) et leur fitness (f64).
 /// * `survie` - La proportion d'individus survivants à sélectionner.
-pub fn selection_main(population:&[(u64,f64)],survie:f32)->Vec<u64>{
+pub fn selection_main(population:&[(u64,f64)],survie:f64)->Vec<u64>{
 
     if population.is_empty() {
         return Vec::new(); // Retourne un vecteur vide si la population est vide
@@ -19,7 +19,7 @@ pub fn selection_main(population:&[(u64,f64)],survie:f32)->Vec<u64>{
     let mut selected_individuals: Vec<u64> = Vec::new(); // Vecteur pour stocker les individus sélectionnés
 
     // calcul du nombre d'individus à sélectionner en fonction de la probabilité donnée
-    let mut nb_survivants= ((population.len() as f32 * survie).ceil()) as usize;
+    let mut nb_survivants= ((population.len() as f64 * survie).ceil()) as usize;
     if nb_survivants == 0 {nb_survivants=1;} //met qu moins 1 si nb_survivants=0
 // voir ce que l'on fait si on a 0, à mettre au point ensembel 
 
@@ -66,7 +66,7 @@ use super::*;
 // Teste la fonction de sélection principale avec une population vide
 #[test]
 fn test_selection_main_vide() {
-    let pop: Vec<(u64, f32)> = Vec::new();
+    let pop: Vec<(u64, f64)> = Vec::new();
     let selected = selection_main(&pop, 0.5);
     assert_eq!(selected, Vec::new());
 }
@@ -150,7 +150,7 @@ fn test_survie_trop_grande() {
 #[test]
 #[should_panic]
 fn test_survie_nan() {
-    selection_main(&[(1, 1.0)], f32::NAN);
+    selection_main(&[(1, 1.0)], f64::NAN);
 }
     
 }
