@@ -1,6 +1,5 @@
 /// Inverse indépendamment chaque bit utile (0 à 59) de la trame selon la
 /// probabilité fournie. Les bits 60 à 63 restent inchangés.
-
 use rand::{Rng, RngExt};
 
 pub fn mutate_trame(trame: u64, prob_flip: f64, rng: &mut impl Rng) -> u64 {
@@ -11,13 +10,13 @@ pub fn mutate_trame(trame: u64, prob_flip: f64, rng: &mut impl Rng) -> u64 {
         return mutated_trame ^ 0x0FFFFFFFFFFFFFFF; // Inverse tous les bits utiles (0 à 59)
     }
 
-    for i in 0..60 { // On ne touche pas aux 4 bits de poids fort (60..63)
+    for i in 0..60 {
+        // On ne touche pas aux 4 bits de poids fort (60..63)
         if rng.random_bool(prob_flip) {
             mutated_trame ^= 1u64 << i; // Inverse le bit i
         }
     }
     mutated_trame
-
 }
 
 #[cfg(test)]
