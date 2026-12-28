@@ -1,11 +1,3 @@
-//! Sortie (R0) | Action | Force CartPole
-//! > 0.0       | +1.0   | +force_mag (droite)
-//! <= 0.0      | -1.0   | -force_mag (gauche)
-//! NaN         | -1.0   | -force_mag (gauche)
-//!
-//! L'action est choisie selon le signe de la sortie du programme.
-//! L'évaluation exécute le programme à chaque pas avec l'observation courante
-//! et retourne la somme des récompenses jusqu'à `done`.
 
 use env::{Environment, cartpole::CartPole};
 use rand::Rng;
