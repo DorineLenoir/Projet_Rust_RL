@@ -6,3 +6,4 @@ pub mod evaluation;
 pub mod interpret;
 pub mod mutation;
 pub mod selection;
+pub mod evolution;

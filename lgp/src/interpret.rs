@@ -135,7 +135,8 @@ mod tests {
     fn test_div() {
         let interpret = Interpreter::new([0.0; 4]);
         assert_eq!(interpret.do_operation(0b11, 6.0, 2.0), 3.0);
-        assert_eq!(interpret.do_operation(0b11, 2.0, 4.0), 0.5); // l'ordre compte
+        assert_eq!(interpret.do_operation(0b11, 2.0, 4.0), 0.5);
+
     }
 
     #[test]
@@ -143,6 +144,9 @@ mod tests {
         let mut interpret = Interpreter::new([0.0; 4]);
         // R0=R0/R0 on teste la division par 0 qui doit donner 0
         assert_eq!(interpret.run(0b00_11_000_000), 0.0);
+        assert_eq!(interpret.do_operation(0b11, 0.0, 0.0), 0.0);
+        assert_eq!(interpret.do_operation(0b11, -6.0, -0.0), -6.0);
+        assert_eq!(interpret.do_operation(0b11, 6.0, 0.0), 6.0);
     }
 
     #[test]
