@@ -3,8 +3,8 @@
 
 pub mod decod;
 pub mod evaluation;
+pub mod evolution;
 pub mod interpret;
 pub mod mutation;
 pub mod selection;
-pub mod evolution;
 pub mod train;

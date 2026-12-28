@@ -1,4 +1,3 @@
-
 use env::{Environment, cartpole::CartPole};
 use rand::Rng;
 

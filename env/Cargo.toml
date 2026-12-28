@@ -2,8 +2,8 @@
 name = "env"
 version = "0.1.0"
 edition = "2024"
+license.workspace = true
 
 [dependencies]
 rand_distr = "0.6.0"
 rand = { workspace = true }
-

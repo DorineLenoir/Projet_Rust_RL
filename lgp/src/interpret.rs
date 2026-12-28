@@ -97,6 +97,7 @@ impl Interpreter {
 }
 
 #[cfg(test)]
+#[allow(clippy::unusual_byte_groupings)]
 mod tests {
     use super::*;
 
@@ -136,7 +137,6 @@ mod tests {
         let interpret = Interpreter::new([0.0; 4]);
         assert_eq!(interpret.do_operation(0b11, 6.0, 2.0), 3.0);
         assert_eq!(interpret.do_operation(0b11, 2.0, 4.0), 0.5);
-
     }
 
     #[test]

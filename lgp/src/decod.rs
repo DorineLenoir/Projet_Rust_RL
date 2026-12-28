@@ -1,20 +1,20 @@
-/// Des | OP | SRC1 | SRC2
-/// 2b  | 2b | 3b   | 3b   = 10 bits/instruction
-/// 00  | 00 | 000  | 000 R0
-/// 01  | 01 | 001  | 001 R1
-/// 10  | 10 | 010  | 010 R2
-/// 11  | 11 | 011  | 011 R3
-///     |    | 100  | 100 I0
-///     |    | 101  | 101 I1
-///     |    | 110  | 110 I2
-///     |    | 111  | 111 I3
+//! Des | OP | SRC1 | SRC2
+//! 2b  | 2b | 3b   | 3b   = 10 bits/instruction
+//! 00  | 00 | 000  | 000 R0
+//! 01  | 01 | 001  | 001 R1
+//! 10  | 10 | 010  | 010 R2
+//! 11  | 11 | 011  | 011 R3
+//!     |    | 100  | 100 I0
+//!     |    | 101  | 101 I1
+//!     |    | 110  | 110 I2
+//!     |    | 111  | 111 I3
 
-/// L'indice 0 correspond à l'instruction de poids faible (bits 0..9)
-/// et l'indice 5 à l'instruction de poids fort (bits 50..59)
-/// et les 4 bits de poids fort (60..63) sont ignorés
+//! L'indice 0 correspond à l'instruction de poids faible (bits 0..9)
+//! et l'indice 5 à l'instruction de poids fort (bits 50..59)
+//! et les 4 bits de poids fort (60..63) sont ignorés
 
-/// I0..I3 sont les entrées du programme, qui sont les 4 valeurs de l'état
-/// de l'environnement CartPole : x, x_dot, theta, theta_dot
+//! I0..I3 sont les entrées du programme, qui sont les 4 valeurs de l'état
+//! de l'environnement CartPole : x, x_dot, theta, theta_dot
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub struct Instruction {

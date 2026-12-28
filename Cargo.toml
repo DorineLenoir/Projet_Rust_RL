@@ -4,3 +4,6 @@ members = ["env", "lgp"]
 
 [workspace.dependencies]
 rand = "0.10.2"
+
+[workspace.package]
+license = "MIT OR Apache-2.0"
