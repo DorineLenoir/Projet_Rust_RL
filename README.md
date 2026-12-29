@@ -64,7 +64,6 @@ average over 100 episodes : 476.84
   - Programme entraîné : score moyen de 392,2.
 - Protocole de `main.rs` (population 100, 100 générations, 100 épisodes) :
   - Programme entraîné : moyenne de 476,84.
-  - Référence aléatoire : [à mesurer sur 100 épisodes, ou retirer cette ligne].
 
 L'évaluation pendant l'entraînement est bruitée (un seul épisode par programme).
 
