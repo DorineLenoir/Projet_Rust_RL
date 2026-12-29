@@ -7,11 +7,15 @@ Ce projet entraîne un agent pour l’environnement CartPole par programmation g
 Rust récent (édition 2024).
 
 ```sh
-cargo run --release                  # entraînement (le mode debug est beaucoup plus lent)
-cargo test                           # tests
-cargo fmt --all -- --check           # formatage
-cargo clippy --all-targets           # analyse statique
+cargo run --release                         # entraînement (le mode debug est beaucoup plus lent)
+cargo test                                  # tests
+cargo fmt --all -- --check                  # formatage
+cargo clippy --all-targets -- -D warnings   # analyse statique
 ```
+
+Sortie attendue de `cargo run --release` :
+Generation x : best score y
+average over 100 episodes : 476.84
 
 ## Architecture
 
@@ -19,12 +23,12 @@ cargo clippy --all-targets           # analyse statique
 |---|---|
 | `env/` | Environnement fourni par l'enseignant (CartPole, PCGRng) |
 | `lgp/src/decod.rs` | Décodage d'un programme `u64` en ses six instructions. |
-| `lgp/src/interpret.rs` | Interprétation des instructions à chaque pas et conversion de la sortie R0 en action. |
+| `lgp/src/interpret.rs` | Interprétation des instructions à chaque pas. |
 | `lgp/src/mutation.rs` | Inversion aléatoire des bits utiles de chaque programme selon le taux de mutation. |
 | `lgp/src/selection.rs` | Classement des programmes par score et conservation de la proportion d'élite. |
 | `lgp/src/evolution.rs` | Construction d'une nouvelle génération à partir des survivants et de leurs copies mutées. |
-| `lgp/src/evaluation.rs` | Évaluation d'un programme sur un épisode de CartPole et calcul de son score. |
-| `lgp/src/train.rs` | Boucle d'entraînement sur les générations, avec entraînement et suivi des meilleurs scores. |
+| `lgp/src/evaluation.rs` | Conversion de la sortie R0 en action (`sortie_vers_action`), évaluation d'un programme sur un épisode de CartPole et calcul de son score. |
+| `lgp/src/train.rs` | Boucle sur les générations (évaluation, sélection, nouvelle génération) et historique du meilleur score. |
 | `lgp/src/main.rs` | Point d'entrée du programme : initialisation, lancement de l'entraînement et affichage des résultats. |
 | `lgp/tests/` | Tests d'intégration |
 
@@ -55,14 +59,18 @@ cargo clippy --all-targets           # analyse statique
 ## Résultats
 
 - Meilleur score de 500 atteint dès la génération 2.
-- Moyenne de 476,84 sur 100 épisodes.
-- Référence aléatoire : Rmoyenne 15,79 sur 20 programmes aléatoires évalués chacun sur 5 graines ; programme entraîné : score moyen 392,2..
+- Protocole du test d'intégration (population 30, 20 générations, 5 graines) :
+  - Référence aléatoire : moyenne de 15,79 (20 programmes aléatoires évalués chacun sur 5 graines).
+  - Programme entraîné : score moyen de 392,2.
+- Protocole de `main.rs` (population 100, 100 générations, 100 épisodes) :
+  - Programme entraîné : moyenne de 476,84.
+  - Référence aléatoire : [à mesurer sur 100 épisodes, ou retirer cette ligne].
 
 L'évaluation pendant l'entraînement est bruitée (un seul épisode par programme).
 
 ## Tests et déterminisme
 
-Il y a 52 Tests dont 50 tests unitaires et 2 tests d'integrations
+Il y a 52 tests, dont 50 unitaires et 2 d'intégration.
 Un test vérifie qu'un entraînement avec la même graine donne le même résultat.
 
 ## Choix de conception et limites
@@ -70,26 +78,28 @@ Un test vérifie qu'un entraînement avec la même graine donne le même résult
 - Registres remis à 0 à chaque pas : les registres représentent l’état calculé du programme à partir des observations courantes. Les remettre à 0 évite qu’une exécution passée influence le calcul suivant et garantit une interprétation déterministe de chaque état.
 - Un épisode par évaluation : cette stratégie conserve un coût d’évaluation faible dans une population de 100 programmes sur 100 générations. Elle rend toutefois la sélection bruitée, puisqu’un programme peut profiter d’un épisode favorable ou être pénalisé par un épisode défavorable.
 - Tri par sélection en O(n²) : l’implémentation simple de tri est suffisante pour cette petite population et n’introduit pas de dépendance externe. Pour des populations nettement plus grandes, un algorithme en O(n log n) serait préférable.
-
+- Environnement (CartPole ou Mountain Car) : limite connue, en attente de confirmation de l'enseignant sur l'environnement attendu. [JE SAIS PAS QUOI METTRE]
 
 ## Répartition du travail et usage de l'IA
 
-decod.rs et ses tests	Zeineb
-mutation.rs et ses tests	Zeineb
-evaluation.rs et ses tests	Zeineb
-lib.rs, licences, tests d'intégration	Zeineb
-interpret.rs et ses tests Dorine
-selection.rs et ses tests	Dorine
-evolution.rs et ses tests Dorine
-train.rs Dorine et ses tests Zeineb
-main.rs	Dorine
-README, CI, clippy/fmt	Zeineb et Dorine
+| Fichier / tâche | Responsable |
+|---|---|
+| `decod.rs` et ses tests | Zeineb |
+| `mutation.rs` et ses tests | Zeineb |
+| `evaluation.rs` et ses tests | Zeineb |
+| `lib.rs`, licences, tests d'intégration | Zeineb |
+| `interpret.rs` et ses tests | Dorine |
+| `selection.rs` et ses tests | Dorine |
+| `evolution.rs` et ses tests | Dorine |
+| `train.rs` | Dorine (code), Zeineb (tests) |
+| `main.rs` | Dorine |
+| README, CI, clippy/fmt | Zeineb |
 
-Usage de l'IA : nous avons utilisé Claude, l'assistant de VS Code pour l'explications de concepts (modules, from_fn, traits), lecture de messages d'erreur, relecture de code, idées de tests et de sabotages, conception de l'architecture, aide pour Git, CI, README., en suivant AGENTS.md.
+Usage de l'IA :
+- **Fichiers de Zeineb :** l'explication de concepts (modules, `from_fn`, traits), la lecture de messages d'erreur, la relecture de code, les idées de tests et de sabotages, la conception de l'architecture et l'aide pour Git, la CI et le README. `AGENTS.md` était actif dans VS Code et CLaude l'assistant a donc bien posé des quetions et signalé des erreurs sans fournir le code.
 
-Fichiers de Zeineb ; l'assistant a posé des questions et signalé des erreurs sans fournir le code.
+- **Fichiers de Dorine :** [à compléter par Dorine].
 
-Fichiers de Dorine : [à compléter par Dorine].
 ## Licence
 
 [MIT](LICENSE-MIT) ou [Apache-2.0](LICENSE-APACHE), au choix.
