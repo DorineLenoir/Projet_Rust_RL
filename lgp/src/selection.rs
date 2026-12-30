@@ -1,6 +1,6 @@
 pub fn selection_main(population: &[(u64, f64)], survie: f64) -> Vec<u64> {
     if population.is_empty() {
-        return Vec::new(); // Retourne un vecteur vide si la population est vide
+        return Vec::new();
     }
 
     if survie < 0.0 || survie > 1.0 || survie.is_nan() {
@@ -14,7 +14,7 @@ pub fn selection_main(population: &[(u64, f64)], survie: f64) -> Vec<u64> {
     if nb_survivants == 0 {
         nb_survivants = 1;
     } //met qu moins 1 si nb_survivants=0
-    // voir ce que l'on fait si on a 0, à mettre au point ensembel
+
 
     let mut sorted_population = population.to_vec();
     selection_sort(&mut sorted_population);
@@ -52,7 +52,6 @@ fn management_nan(f: f64) -> f64 {
 mod tests {
     use super::*;
 
-    // Teste la fonction de sélection principale avec une population vide
     #[test]
     fn test_selection_main_vide() {
         let pop: Vec<(u64, f64)> = Vec::new();
@@ -60,7 +59,7 @@ mod tests {
         assert_eq!(selected, Vec::new());
     }
 
-    // Teste la fonction de sélection principale avec une population non vide
+
     #[test]
     fn test_selection_main_non_vide() {
         let pop = vec![(1, 10.0), (2, 50.0), (3, 30.0), (4, 20.0)];
@@ -68,7 +67,7 @@ mod tests {
         assert_eq!(selected, vec![2, 3]);
     }
 
-    // Teste la fonction de tri
+
     #[test]
     fn test_selection_sort() {
         let mut pop = vec![(1, 10.0), (2, 50.0), (3, 30.0), (4, 20.0)];
@@ -85,7 +84,7 @@ mod tests {
         assert_eq!(ordre, vec![3, 4, 1, 2]);
     }
 
-    //test de la fonction de sélection principale avec une proportion de survie de 0
+
     #[test]
     fn test_selection_main_survie_zero() {
         let pop = vec![(1, 10.0), (2, 50.0), (3, 30.0), (4, 20.0)];
@@ -93,27 +92,25 @@ mod tests {
         assert_eq!(selected.len(), 1); // devrait sélectionner au moins un individu
     }
 
-    // Exemple du sujet : récompenses [1, 20, 100, 10], p = 0.5
+
     #[test]
     fn test_exemple_du_sujet() {
         let pop = vec![(11, 1.0), (22, 20.0), (33, 100.0), (44, 10.0)];
         assert_eq!(selection_main(&pop, 0.5), vec![33, 22]);
     }
 
-    // Nombre impair : 3 * 0.5 = 1.5, arrondi vers le haut = 2
     #[test]
     fn test_nombre_impair_arrondi_haut() {
         let pop = vec![(1, 1.0), (2, 3.0), (3, 2.0)];
         assert_eq!(selection_main(&pop, 0.5), vec![2, 3]);
     }
 
-    // Petite population : un seul individu est gardé même avec une petite proportion
+
     #[test]
     fn test_petite_population() {
         assert_eq!(selection_main(&[(7, 3.0)], 0.1), vec![7]);
     }
 
-    // survie = 1.0 garde tout, trié du meilleur au pire
     #[test]
     fn test_survie_un() {
         let pop = vec![(1, 1.0), (2, 3.0), (3, 2.0)];

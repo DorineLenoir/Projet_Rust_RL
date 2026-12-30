@@ -1,6 +1,3 @@
-//const MAX_STEPS:usize=200; //nombre maximum de step par épisode
-//const MASK_60_BITS: u64 = (1u64 << 60) - 1;
-
 use env::pcgrng::PCGRng;
 use prog64::{evaluation::evaluation_prog, train::train};
 
