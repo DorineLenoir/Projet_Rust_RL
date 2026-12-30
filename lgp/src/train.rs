@@ -9,7 +9,7 @@ pub fn train(
     survival: f64,
     prob_flip: f64,
 ) -> (Vec<f64>, u64) {
-    assert!(size > 0, "train requires size > 0");
+    assert!(size > 0, "size > 0");
 
     let mut rng = PCGRng::seed(seed);
 
@@ -35,7 +35,7 @@ pub fn train(
         //garder les meilleurs
         let survivors = selection_main(&scores, survival);
 
-        // créer nouvelle génération
+        // créer nouvelle 
         population = new_population(&survivors, size, prob_flip, &mut rng);
     }
 

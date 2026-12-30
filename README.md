@@ -13,6 +13,7 @@ cargo fmt --all -- --check                  # formatage
 cargo clippy --all-targets -- -D warnings   # analyse statique
 ```
 
+
 Sortie attendue de `cargo run --release` :
 Generation x : best score y
 average over 100 episodes : 476.84
@@ -77,7 +78,7 @@ Un test vérifie qu'un entraînement avec la même graine donne le même résult
 - Registres remis à 0 à chaque pas : les registres représentent l’état calculé du programme à partir des observations courantes. Les remettre à 0 évite qu’une exécution passée influence le calcul suivant et garantit une interprétation déterministe de chaque état.
 - Un épisode par évaluation : cette stratégie conserve un coût d’évaluation faible dans une population de 100 programmes sur 100 générations. Elle rend toutefois la sélection bruitée, puisqu’un programme peut profiter d’un épisode favorable ou être pénalisé par un épisode défavorable.
 - Tri par sélection en O(n²) : l’implémentation simple de tri est suffisante pour cette petite population et n’introduit pas de dépendance externe. Pour des populations nettement plus grandes, un algorithme en O(n log n) serait préférable.
-- Environnement (CartPole ou Mountain Car) : limite connue, en attente de confirmation de l'enseignant sur l'environnement attendu. [JE SAIS PAS QUOI METTRE]
+- Environnement : l'agent est entraîné et évalué sur CartPole.
 
 ## Répartition du travail et usage de l'IA
 
@@ -95,9 +96,10 @@ Un test vérifie qu'un entraînement avec la même graine donne le même résult
 | README, CI, clippy/fmt | Zeineb |
 
 Usage de l'IA :
-- **Fichiers de Zeineb :** l'explication de concepts (modules, `from_fn`, traits), la lecture de messages d'erreur, la relecture de code, les idées de tests et de sabotages, la conception de l'architecture et l'aide pour Git, la CI et le README. `AGENTS.md` était actif dans VS Code et CLaude l'assistant a donc bien posé des quetions et signalé des erreurs sans fournir le code.
+L'explication de concepts (modules, `from_fn`, traits), la lecture de messages d'erreur, la relecture de code, les idées de tests et de sabotages, la conception de l'architecture et l'aide pour Git, la CI et le README. 
+`AGENTS.md` était actif dans VS Code et CLaude l'assistant a donc bien posé des quetions et signalé des erreurs sans fournir le code.
 
-- **Fichiers de Dorine :** [à compléter par Dorine].
+
 
 ## Licence
 
